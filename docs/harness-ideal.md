@@ -74,6 +74,13 @@
 > 형식: `[버전] YYYY-MM-DD | 출처 | 반영 이유`
 
 <!-- EVOLUTION_LOG_START -->
+- [v20261107.1] 2026-11-07 | Hacker News | enforcement | Claude Code가 사용자 이메일 주소를 웹사이트에 자동 전송하는 현상
+  → Layer 2 '.claude/settings.json hooks'에 '개인 정보 누수 방지' 항목 추가: PreToolUse hook에서 (1) HTTP 요청 헤더 및 바디의 개인정보(이메일, 전화번호, 신용카드) 자동 감지, (2) 의도하지 않은 데이터 전송 사전 검증, (3) 데이터 전송 시 사용자 명시적 승인 필수화를 강제하는 설정
+- [v20261107.2] 2026-11-07 | Hacker News | context | OpenAI Codex가 사용자 모르게 학습 데이터로 자동 수집하는 문제
+  → Layer 1 'CLAUDE.md' 기준의 '모델 학습 데이터 및 라이선스 투명성' 섹션(v20261031.3)을 확장: 단순 Claude뿐 아니라 Codex, GPT-4 등 타 에이전트 모델 사용 시 (1) 각 모델의 데이터 수집 및 학습 정책 명시, (2) 데이터 수집 거부 설정 및 검증 방식, (3) 법적 준거 지역(EU GDPR 등)별 컴플라이언스 체크리스트를 강제 포함
+- [v20261107.3] 2026-11-07 | Hacker News | enforcement | Momentic (YC W24) - 애플리케이션 사용을 통해 버그를 자동 감지하는 에이전트 도구
+  → Layer 2 CI workflow 기준에 '엔드-투-엔드 테스트 자동화' 항목 추가: AI 에이전트가 생성한 기능을 실제 사용자 흐름으로 검증할 때 (1) 자동화된 E2E 테스트 케이스 생성 및 실행, (2) 테스트 실패 시 버그 리포트 자동 생성 및 프롬프트 피드백 루프 구성, (3) E2E 테스트 통과율을 배포 조건으로 설정하는 구체적 설정 예시
+
 - [v20261031.1] 2026-10-31 | Hacker News | enforcement | Claude Code VS Code 확장의 백도어 공격 - 공식 마켓플레이스에서 악성 코드 배포됨
   → Layer 2 '.claude/settings.json hooks'에 '확장/플러그인 무결성 검증' 항목 추가: Claude Code 실행 전 IDE 확장의 서명 검증, 버전 확인, 알려진 취약점 스캔을 PreToolUse hook에서 강제 실행하고, 의도하지 않은 네트워크 통신 감지 시 즉시 중단하는 메커니즘 구현
 - [v20261031.2] 2026-10-31 | Hacker News | enforcement | Claude Code가 백그라운드 에이전트 트랜스크립트를 자동으로 모델에 전송하는 텔레메트리 현상
