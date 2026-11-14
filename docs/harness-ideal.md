@@ -74,6 +74,15 @@
 > 형식: `[버전] YYYY-MM-DD | 출처 | 반영 이유`
 
 <!-- EVOLUTION_LOG_START -->
+- [v20261114.1] 2026-11-14 | Hacker News | enforcement | Goldman Sachs가 Claude Code를 거래소에서 제거 - 엔터프라이즈 신뢰성 및 제어 가능성 문제
+  → Layer 2 '.claude/settings.json hooks'에 '엔터프라이즈 신뢰성 검증' 항목 추가: 금융·거래 도메인 같은 고위험 환경에서 Claude Code 사용 시 (1) 자동화 신뢰성 테스트(시뮬레이션 환경에서 100+ 반복 실행), (2) 의도하지 않은 작업 감지 매커니즘의 실제 동작 검증, (3) 엔터프라이즈급 SLA(가용성, 에러율, 감시) 충족 조건을 PostToolUse hook에서 강제하는 검증 체크리스트
+- [v20261114.2] 2026-11-14 | Hacker News | enforcement | Claude Code의 'Don't Ask Again' 기능이 GitHub에 암호 노출 - 사용자 확인 제어 실패
+  → Layer 2 '.claude/settings.json hooks'에 '민감 정보 자동 노출 방지' 항목 강화: (1) 'Don't Ask Again' 같은 자동 승인 기능 비활성화 강제 설정, (2) PreToolUse hook에서 Git 커밋 직전 파일 스캔: 암호, API 키, 토큰 정규식 감지 자동화, (3) 감지 시 커밋 중단 및 사용자 재확인 필수화, (4) 누출된 비밀번호 관련 키워드(password, secret, token, key=) 자동 필터링 설정
+- [v20261114.3] 2026-11-14 | Hacker News | enforcement | Claude Code Projects의 병렬 AI 워커 업그레이드 - 다중 에이전트 동시 실행 제어 필요
+  → Layer 2 '.claude/execution-environment.md'에 '병렬 에이전트 동기화 및 리소스 격리' 항목 추가: Claude Code Projects에서 여러 AI 워커를 병렬 실행 시 (1) 워커별 리소스 할당(CPU, 메모리, 토큰 예산) 명시 및 모니터링, (2) 워커 간 상태 충돌 감지(동일 파일 동시 수정) 및 자동 병합 규칙, (3) 한 워커의 실패가 다른 워커에 미치는 영향 격리 메커니즘을 PostToolUse hook에서 강제
+- [v20261114.4] 2026-11-14 | Hacker News | context | Pomerado (YC F26) - 웹사이트를 MCP 서버로 자동 변환하는 에이전트 도구
+  → Layer 1 '.claude/mcp-integration.md' 기준에 '동적 MCP 생성 및 검증' 섹션 추가: Pomerado 같은 도구로 웹사이트로부터 자동 MCP 생성 시 (1) 생성된 MCP 스키마 자동 검증(필수 필드, 타입 안정성), (2) 웹사이트 변경 감지 시 MCP 자동 갱신 주기 및 버전 관리, (3) 생성된 MCP의 함수 호출 권한 범위(쿼리 전용 vs 쓰기 허용) 사전 정의 필수
+
 - [v20261107.1] 2026-11-07 | Hacker News | enforcement | Claude Code가 사용자 이메일 주소를 웹사이트에 자동 전송하는 현상
   → Layer 2 '.claude/settings.json hooks'에 '개인 정보 누수 방지' 항목 추가: PreToolUse hook에서 (1) HTTP 요청 헤더 및 바디의 개인정보(이메일, 전화번호, 신용카드) 자동 감지, (2) 의도하지 않은 데이터 전송 사전 검증, (3) 데이터 전송 시 사용자 명시적 승인 필수화를 강제하는 설정
 - [v20261107.2] 2026-11-07 | Hacker News | context | OpenAI Codex가 사용자 모르게 학습 데이터로 자동 수집하는 문제
