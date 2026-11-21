@@ -74,6 +74,17 @@
 > 형식: `[버전] YYYY-MM-DD | 출처 | 반영 이유`
 
 <!-- EVOLUTION_LOG_START -->
+- [v20261121.1] 2026-11-21 | Hacker News | enforcement | Claude Code 팀의 공식 검증 사고방식 및 프레임워크 공개
+  → Layer 2 '.claude/settings.json hooks'에 '공식 검증 프레임워크' 섹션 추가: Anthropic Claude Code 팀의 공식 검증 방법론(The Making of Claude Code 후속 문서)을 참고하여 (1) 작업별 검증 기준(unit/integration/e2e), (2) AI 생성 코드의 신뢰도 평가 메트릭, (3) 프로덕션 배포 전 최소 검증 체크리스트를 PostToolUse hook에서 강제 실행하는 구체적 설정 예시 제공
+- [v20261121.2] 2026-11-21 | Hacker News | enforcement | Maritime (YC F26) - 프로덕션 AI 에이전트용 관리형 클라우드 인프라
+  → Layer 2 '.claude/execution-environment.md'에 '프로덕션 에이전트 호스팅' 섹션 추가: 프로덕션 환경에서 Claude Code 에이전트를 관리형 클라우드(Maritime 등)에 배포할 때 (1) 에이전트 생명주기 관리(배포, 모니터링, 스케일링), (2) 자동 장애 복구 및 SLA 모니터링, (3) 멀티테넌시 환경의 리소스 격리 및 비용 추적을 CI/CD에 포함하는 가이드
+- [v20261121.3] 2026-11-21 | Hacker News | enforcement | StarSling (YC P25) - 에이전트 볼륨 저장소용 자동 개선 CI
+  → Layer 2 CI workflow 기준에 '에이전트 작업 볼륨 최적화' 항목 추가: 대량의 AI 에이전트 작업(에이전트-생성 코드 많음)을 관리할 때 (1) 작업별 성공/실패율 자동 추적, (2) 실패 패턴 분석 및 프롬프트 자동 개선, (3) CI 플로우 자체를 에이전트가 최적화하는 피드백 루프를 구성하는 가이드
+- [v20261121.4] 2026-11-21 | Hacker News | context | Mastra Factory - 오픈소스 소프트웨어 팩토리 및 에이전트 오케스트레이션 프레임워크
+  → Layer 1 'CLAUDE.md' 기준에 '에이전트 오케스트레이션 아키텍처' 섹션 추가: Mastra 같은 팩토리 프레임워크로 여러 AI 에이전트 작업을 조율할 때 (1) 작업 파이프라인 정의(DAG, 워크플로우), (2) 에이전트 역할별 입출력 계약 정의, (3) 파이프라인 버전 관리 및 롤백 전략을 명시하는 가이드
+- [v20261121.5] 2026-11-21 | Hacker News | context | Onlook (YC W25) - 디자이너용 오픈소스 개발자 도구 (AI 에이전트 UI/UX)
+  → Layer 1에 '.claude/ui-integration.md' 옵션 항목 추가: 디자인 도구(Figma, Onlook 등)와 Claude Code의 연동 시 (1) 디자인 토큰 및 컴포넌트 정의의 자동 추출, (2) UI 변경 감지 시 코드 자동 동기화 메커니즘, (3) 디자인-구현 간 버전 관리 및 충돌 해결 규칙을 문서화하는 가이드
+
 - [v20261114.1] 2026-11-14 | Hacker News | enforcement | Goldman Sachs가 Claude Code를 거래소에서 제거 - 엔터프라이즈 신뢰성 및 제어 가능성 문제
   → Layer 2 '.claude/settings.json hooks'에 '엔터프라이즈 신뢰성 검증' 항목 추가: 금융·거래 도메인 같은 고위험 환경에서 Claude Code 사용 시 (1) 자동화 신뢰성 테스트(시뮬레이션 환경에서 100+ 반복 실행), (2) 의도하지 않은 작업 감지 매커니즘의 실제 동작 검증, (3) 엔터프라이즈급 SLA(가용성, 에러율, 감시) 충족 조건을 PostToolUse hook에서 강제하는 검증 체크리스트
 - [v20261114.2] 2026-11-14 | Hacker News | enforcement | Claude Code의 'Don't Ask Again' 기능이 GitHub에 암호 노출 - 사용자 확인 제어 실패
