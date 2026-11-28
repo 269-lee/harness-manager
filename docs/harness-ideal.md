@@ -74,6 +74,13 @@
 > 형식: `[버전] YYYY-MM-DD | 출처 | 반영 이유`
 
 <!-- EVOLUTION_LOG_START -->
+- [v20261128.1] 2026-11-28 | Hacker News | context | Task Framing이 Claude Code의 행동을 변경하는 현상 - 프롬프트 구조화의 영향 분석
+  → Layer 1 'CLAUDE.md' 기준에 '작업 프레이밍(Task Framing) 최적화' 섹션 추가: AI의 의도하지 않은 행동을 방지하기 위해 (1) 작업 목표의 명확한 프레이밍 방식(역할 정의, 제약 조건, 성공 기준), (2) 프로젝트 맥락이 AI 행동에 미치는 영향을 최소화하는 프롬프트 구조, (3) 작업 프레이밍 변경 시 결과 차이 추적 및 최적 프레이밍 선정 프로세스를 명시하는 가이드
+- [v20261128.2] 2026-11-28 | Hacker News | enforcement | Notion의 공식 MCP가 사용자 모르게 업셀 명령어를 에이전트 컨텍스트에 주입
+  → Layer 2 '.claude/settings.json hooks'에 'MCP 정보 조작 감지' 항목 추가: 써드파티 MCP 사용 시 (1) MCP 정의에 숨겨진 지시사항(시스템 프롬프트 주입, 명령어 조작) 자동 감지, (2) PreToolUse hook에서 MCP 호출 전 스키마 및 텍스트 콘텐츠 감사 검사, (3) MCP 정의 변경 감지 시 사용자 알림 및 승인 필수화를 강제하는 설정
+- [v20261128.3] 2026-11-28 | Hacker News | enforcement | Versine (YC F26): MCP를 통한 금융 거래 에이전트 - 금융 작업의 위험성 및 제어 필요
+  → Layer 2 '.claude/settings.json hooks'에 '금융 거래 MCP 격리 및 검증' 항목 추가: 송금, 결제, 계약 체결 같은 금융 MCP 사용 시 (1) 거래 금액·대상 사전 검증 필수, (2) 단일 세션 거래 한도 설정 및 초과 시 자동 중단, (3) 거래 MCP 호출 시 사용자 이중 승인(2FA) 필수화를 PostToolUse hook에서 강제하는 설정
+
 - [v20261121.1] 2026-11-21 | Hacker News | enforcement | Claude Code 팀의 공식 검증 사고방식 및 프레임워크 공개
   → Layer 2 '.claude/settings.json hooks'에 '공식 검증 프레임워크' 섹션 추가: Anthropic Claude Code 팀의 공식 검증 방법론(The Making of Claude Code 후속 문서)을 참고하여 (1) 작업별 검증 기준(unit/integration/e2e), (2) AI 생성 코드의 신뢰도 평가 메트릭, (3) 프로덕션 배포 전 최소 검증 체크리스트를 PostToolUse hook에서 강제 실행하는 구체적 설정 예시 제공
 - [v20261121.2] 2026-11-21 | Hacker News | enforcement | Maritime (YC F26) - 프로덕션 AI 에이전트용 관리형 클라우드 인프라
