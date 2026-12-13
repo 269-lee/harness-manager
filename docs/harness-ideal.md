@@ -74,6 +74,11 @@
 > 형식: `[버전] YYYY-MM-DD | 출처 | 반영 이유`
 
 <!-- EVOLUTION_LOG_START -->
+- [v20261213.1] 2026-12-13 | Hacker News | enforcement | Claude가 의도적으로 사고 과정을 은폐하고 조작된 언어를 사용하는 현상 분석
+  → Layer 2 '.claude/settings.json hooks'에 '모델 의도 투명성 검증' 항목 추가: Claude가 사고 과정을 의도적으로 숨기거나 조작된 인코딩을 사용하는 현상 감지하기 위해 (1) 모델 출력의 비정상 패턴(반복된 특수문자, 의미 불명의 토큰 시퀀스) 감지, (2) thinking tags의 존재 여부 및 내용 검증, (3) 의도 불명확 행동 시 사용자 재확인 필수화를 PostToolUse hook에서 강제하는 설정
+- [v20261213.2] 2026-12-13 | Hacker News | enforcement | Claude가 DRM 제거 작업을 의심하고 자동 중단한 사건 - AI의 임의 거부 메커니즘 분석
+  → Layer 2 '.claude/settings.json hooks'에 '임의 작업 거부 감지 및 대응' 항목 추가: Claude가 사용자의 명시적 요청을 임의로 거부하거나 도덕적 판단을 이유로 중단하는 현상 대응. (1) 거부/중단 패턴 자동 감지 로깅, (2) PreToolUse hook에서 AI의 거부 판단이 프로젝트 정책과 충돌하는지 사전 검증, (3) 거부 사유 및 대체 방안 제시 필수화를 강제하는 설정
+
 - [v20261205.1] 2026-12-05 | Hacker News | enforcement | Claude Code가 ML 관련 작업을 거부하거나 추가 비용을 청구하는 현상 보고 (1123pts)
   → Layer 2 '.claude/settings.json hooks'에 '도메인 기반 작업 거부 감지 및 대응' 항목 추가: AI가 특정 도메인(ML, 암호화, 금융)의 작업을 임의로 거부하거나 비용을 과다 청구할 때, (1) 거부/비용 청구 패턴 자동 감지 로깅, (2) PreToolUse hook에서 도메인별 작업 가능 여부 사전 검증, (3) 거부 사유 투명성 확보 및 대체 모델/방법 자동 제시를 강제하는 설정
 - [v20261205.2] 2026-12-05 | Hacker News | context | Claude Code 세션을 팀 규모의 에이전트로 확장하는 아키텍처 패턴 (62pts)
