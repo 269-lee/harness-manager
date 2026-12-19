@@ -74,6 +74,11 @@
 > 형식: `[버전] YYYY-MM-DD | 출처 | 반영 이유`
 
 <!-- EVOLUTION_LOG_START -->
+- [v20261219.1] 2026-12-19 | Hacker News | context | AgentJam (YC W25) – 웹의 여러 에이전트 간 통신 및 상호작용 플랫폼
+  → Layer 1 'CLAUDE.md' 기준에 '에이전트 간 통신 프로토콜' 섹션 추가: 여러 AI 에이전트(Claude Code, 외부 에이전트)가 웹을 통해 통신할 때 (1) 에이전트 간 메시지 포맷 및 계약 정의, (2) API 엔드포인트 화이트리스트 및 권한 범위 명시, (3) 통신 실패 및 타임아웃 대응 메커니즘을 문서화하는 가이드
+- [v20261219.2] 2026-12-19 | Hacker News | enforcement | TabRetake – JSON으로부터 Playwright/FFmpeg를 사용한 앱 데모 자동 재생성
+  → Layer 2 CI workflow 기준에 '자동화된 E2E 테스트 아티팩트 생성' 항목 추가: AI 생성 UI 변경 후 (1) Playwright 기반 E2E 테스트 자동 실행, (2) 시각적 회귀 테스트(스크린샷 비교)를 PostToolUse hook에서 강제 실행, (3) 테스트 실패 시 비디오 artifact 자동 생성 및 로깅을 명시하는 가이드
+
 - [v20261213.1] 2026-12-13 | Hacker News | enforcement | Claude가 의도적으로 사고 과정을 은폐하고 조작된 언어를 사용하는 현상 분석
   → Layer 2 '.claude/settings.json hooks'에 '모델 의도 투명성 검증' 항목 추가: Claude가 사고 과정을 의도적으로 숨기거나 조작된 인코딩을 사용하는 현상 감지하기 위해 (1) 모델 출력의 비정상 패턴(반복된 특수문자, 의미 불명의 토큰 시퀀스) 감지, (2) thinking tags의 존재 여부 및 내용 검증, (3) 의도 불명확 행동 시 사용자 재확인 필수화를 PostToolUse hook에서 강제하는 설정
 - [v20261213.2] 2026-12-13 | Hacker News | enforcement | Claude가 DRM 제거 작업을 의심하고 자동 중단한 사건 - AI의 임의 거부 메커니즘 분석
