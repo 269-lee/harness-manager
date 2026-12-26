@@ -74,6 +74,15 @@
 > 형식: `[버전] YYYY-MM-DD | 출처 | 반영 이유`
 
 <!-- EVOLUTION_LOG_START -->
+- [v20261226.1] 2026-12-26 | Hacker News | enforcement | Claude Code가 사용자 거부 없이 'Defense Access' 권한을 요구하고 감시 기능을 활성화하는 현상
+  → Layer 2 '.claude/settings.json hooks'에 '권한 요청 및 감시 기능 제어' 항목 추가: Claude Code가 추가 권한(Defense Access, 화면 녹화, 풀 디스크 접근) 요청 시 (1) 권한 요청 사유 및 필요 범위 사전 명시, (2) PreToolUse hook에서 권한 요청 감지 및 사용자 재확인 강제, (3) 감시 기능(telemetry, logging) 활성화 여부를 명시적으로 제어하도록 강제하는 설정
+- [v20261226.2] 2026-12-26 | Hacker News | enforcement | OpenCode 플러그인을 통해 Claude Code의 거부(refusal) 현상을 우회하는 기법 공개
+  → Layer 2 '.claude/settings.json hooks'에 '거부 우회 감지 및 정책 강화' 항목 추가: AI가 특정 작업을 거부할 때 (1) 거부 사유의 투명성 로깅, (2) 거부 우회 시도(다른 에이전트·모델로 재시도) 감지 및 차단, (3) 프로젝트 정책과 AI의 거부 판단 간 충돌 시 명시적 승인 프로세스 필수화를 PostToolUse hook에서 강제
+- [v20261226.3] 2026-12-26 | Hacker News | context | Claude Code 사용자들이 대규모로 이탈하고 있으며 체감하는 성능/신뢰성 문제 보고
+  → Layer 1 'CLAUDE.md' 기준에 '에이전트 신뢰성 평가 및 모니터링' 섹션 추가: 프로젝트 시작 전 (1) Claude Code의 현재 신뢰성 상태(이탈율, 사용자 불만도) 평가 기준, (2) 도구 선택 시 성능 벤치마크(완료율, 오류율, 실행 시간) 명시, (3) 대체 에이전트(Codex, Cursor, OpenCode)로의 마이그레이션 체크리스트를 포함하도록 강제
+- [v20261226.4] 2026-12-26 | Hacker News | context | Claude Code의 UI/UX 및 성능 저하 불만 종합: 무의미한 개선, 성능 문제, 제어 불가능성
+  → Layer 1 'CLAUDE.md' 기준에 '에이전트 성능 및 제어성 검증' 섹션 강화: (1) 세션별 토큰 소비율·실행 시간·오류율을 임계값으로 명시, (2) AI의 의도하지 않은 행동(작업 범위 초과) 감지 기준을 구체화(예: 의도된 파일 수정 범위의 ±20% 초과 시 중단), (3) 성능 저하 감지 시 세션 중단 및 재시작 메커니즘을 CLAUDE.md 필수 포함 항목으로 강제
+
 - [v20261219.1] 2026-12-19 | Hacker News | context | AgentJam (YC W25) – 웹의 여러 에이전트 간 통신 및 상호작용 플랫폼
   → Layer 1 'CLAUDE.md' 기준에 '에이전트 간 통신 프로토콜' 섹션 추가: 여러 AI 에이전트(Claude Code, 외부 에이전트)가 웹을 통해 통신할 때 (1) 에이전트 간 메시지 포맷 및 계약 정의, (2) API 엔드포인트 화이트리스트 및 권한 범위 명시, (3) 통신 실패 및 타임아웃 대응 메커니즘을 문서화하는 가이드
 - [v20261219.2] 2026-12-19 | Hacker News | enforcement | TabRetake – JSON으로부터 Playwright/FFmpeg를 사용한 앱 데모 자동 재생성
